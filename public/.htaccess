@@ -1,0 +1,59 @@
+# ============================================
+# הגדרות עבור אתר מעוף מעליות (Bluehost / Apache)
+# ============================================
+
+# הפעלת מנוע ה-Rewrite
+RewriteEngine On
+
+# --------------------------------------------
+# 1. הפניה לכתובת ראשית אחת (canonical)
+#    כל הגרסאות -> https://maofelevators.com
+# --------------------------------------------
+
+# הפניה מ-http ל-https
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://maofelevators.com/$1 [R=301,L]
+
+# הפניה מ-www לגרסה בלי www
+RewriteCond %{HTTP_HOST} ^www\.maofelevators\.com$ [NC]
+RewriteRule ^(.*)$ https://maofelevators.com/$1 [R=301,L]
+
+# --------------------------------------------
+# 2. אפשר ל-Googlebot ולכל הבוטים גישה מלאה
+#    (מונע שגיאות 403 גישה אסורה)
+# --------------------------------------------
+<IfModule mod_authz_core.c>
+  <RequireAll>
+    Require all granted
+  </RequireAll>
+</IfModule>
+
+# --------------------------------------------
+# 3. דפי שגיאה וניתוב לאתר סטטי
+# --------------------------------------------
+
+# הצגת index.html כברירת מחדל
+DirectoryIndex index.html
+
+# עמוד 404 מותאם
+ErrorDocument 404 /404.html
+
+# --------------------------------------------
+# 4. דחיסה לשיפור מהירות טעינה
+# --------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# --------------------------------------------
+# 5. Cache לקבצים סטטיים (תמונות, CSS, JS)
+# --------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
