@@ -1,5 +1,13 @@
 # Dependencies
 node_modules/
+/.pnp
+.pnp.*
+.pnpm-store/
+
+# קבצי בנייה ומטמון של Next.js
+/.next/
+/out/
+/build
 
 # Next.js build output
 .next/
@@ -12,6 +20,7 @@ out/
 .env.development.local
 .env.test.local
 .env.production.local
+!.env.example
 
 # Debug logs
 npm-debug.log*
@@ -41,6 +50,15 @@ __v0_jsx-dev-runtime.ts
 
 # TypeScript cache
 *.tsbuildinfo
+next-env.d.ts
 
 # Testing
 coverage/
+
+.pnpm-store/
+
+# קבצי לוג ודיבאג
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
