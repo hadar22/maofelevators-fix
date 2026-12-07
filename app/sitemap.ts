@@ -8,10 +8,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const routes = ["", "/about", "/services", "/process", "/projects", "/videos", "/contact", "/accessibility"];
 
-  return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified,
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : 0.8,
-  }));
+  return routes.map((route) => {
+    const normalizedRoute = route === "" ? "/" : `${route}/`;
+    return{
+      url: `${baseUrl}${normalizedRoute}`,
+      lastModified,
+      changeFrequency: route === "" ? "weekly" : "monthly",
+      priority: route === "" ? 1 : 0.8,
+    }
+    
+  });
 }
